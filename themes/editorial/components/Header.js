@@ -128,23 +128,23 @@ export default function Header(props) {
             </button>
           </div>
         ) : (
-          <div className='flex h-full items-center justify-between gap-4 md:grid md:grid-cols-[1fr_auto_1fr]'>
+          <div className='flex h-full items-center justify-between gap-2 sm:gap-4 md:grid md:grid-cols-[1fr_auto_1fr]'>
             {/* 左区：品牌 Logo 与衬线名 */}
-            <div className='flex min-w-0 items-center justify-start'>
+            <div className='flex min-w-0 flex-1 items-center justify-start md:flex-initial'>
               <SmartLink
                 href='/'
-                className='inline-flex items-center gap-2.5 whitespace-nowrap'>
+                className='inline-flex min-w-0 max-w-full items-center gap-2.5 overflow-hidden whitespace-nowrap'>
                 {siteInfo?.icon && (
                   <LazyImage
                     src={siteInfo.icon}
                     width={24}
                     height={24}
                     alt={siteConfig('AUTHOR') || siteConfig('TITLE')}
-                    className='h-6 w-6 rounded-md object-cover'
+                    className='h-6 w-6 shrink-0 rounded-md object-cover'
                   />
                 )}
                 <span
-                  className='ed-serif text-base font-bold tracking-tight sm:text-lg'
+                  className='ed-serif truncate text-base font-bold tracking-tight sm:text-lg'
                   style={{ color: 'var(--ed-text)' }}>
                   {siteConfig('TITLE')}
                 </span>

@@ -31,6 +31,8 @@ const BLOG = {
   PWA_ICON_512_MASKABLE: process.env.NEXT_PUBLIC_PWA_ICON_512_MASKABLE || '', // 可选：覆盖 manifest 512x512 maskable 图标；资源应留有足够安全边距
   PWA_THEME_COLOR: process.env.NEXT_PUBLIC_PWA_THEME_COLOR || '#f7f9fe', // PWA 主题色
   PWA_BACKGROUND_COLOR: process.env.NEXT_PUBLIC_PWA_BACKGROUND_COLOR || '#fefcf6', // PWA 启动画面背景色
+  PWA_THEME_COLOR_DARK: process.env.NEXT_PUBLIC_PWA_THEME_COLOR_DARK || '#17191d', // PWA 深色模式主题色（与 Heo 深色底色保持一致）
+  PWA_BACKGROUND_COLOR_DARK: process.env.NEXT_PUBLIC_PWA_BACKGROUND_COLOR_DARK || '#17191d', // PWA 深色模式启动背景色
   BEI_AN: process.env.NEXT_PUBLIC_BEI_AN || '萌ICP备20249980号', // 备案号 闽ICP备XXXXXX
   BEI_AN_LINK: process.env.NEXT_PUBLIC_BEI_AN_LINK || 'https://icp.gov.moe/?keyword=20249980', // 备案查询链接，如果用了萌备等备案请在这里填写
   BEI_AN_GONGAN: process.env.NEXT_PUBLIC_BEI_AN_GONGAN || '', // 公安备案号，例如 '浙公网安备3xxxxxxxx8号'
