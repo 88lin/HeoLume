@@ -169,10 +169,14 @@ const LayoutBook = ({ bookStats }) => <BookShelf bookStats={bookStats} />
  */
 const LayoutPostList = props => {
   const { category, tag, page, siteInfo } = props
-  const pageHeading =
-    category ||
-    tag ||
-    (page ? `${siteInfo?.title || siteConfig('SEO_BRAND')}文章列表第${page}页` : '')
+  const pageSuffix = page && Number(page) > 1 ? ` · 第${page}页` : ''
+  const pageHeading = category
+    ? `${category}${pageSuffix}`
+    : tag
+      ? `${tag}${pageSuffix}`
+      : page
+        ? `${siteInfo?.title || siteConfig('SEO_BRAND')}文章列表第${page}页`
+        : ''
   return (
     <div id='post-outer-wrapper' className='px-5  md:px-0'>
       {pageHeading && (
@@ -258,10 +262,15 @@ const LayoutSearch = props => {
 const LayoutArchive = props => {
   const { archivePosts, siteInfo } = props
   const { locale } = useGlobal()
+  const brand = siteConfig('SEO_BRAND') || ''
+  const archiveHeading =
+    locale?.NAV?.ARCHIVE === '归档' && brand
+      ? `${brand}文章归档`
+      : locale.NAV.ARCHIVE
   // 归档页顶部显示条，如果是默认归档则不显示。分类详情页显示分类列表，标签详情页显示当前标签
   return (
     <div className='p-2 md:p-5 rounded-3xl border border-gray-200/80 dark:border-gray-700/80 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:shadow-none max-w-6xl w-full bg-white dark:bg-[#1e1e1e]'>
-      <h1 className='sr-only'>{locale.NAV.ARCHIVE}</h1>
+      <h1 className='sr-only'>{archiveHeading}</h1>
       {/* 文章分类条 */}
       <CategoryBar {...props} border={false} />
 

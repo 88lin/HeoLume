@@ -17,15 +17,15 @@ const BlogPostArchive = ({ posts = [], archiveTitle, siteInfo }) => {
   } else {
     return (
       <div className='mt-6 first:mt-1'>
-        <div
+        <h2
           className='flex items-center gap-2.5 pb-3.5 text-xl font-bold text-gray-900 dark:text-gray-100'
           id={archiveTitle}>
           <span>{archiveTitle}</span>
           <span className='text-xs font-medium tabular-nums px-2 py-0.5 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400'>
             {posts.length} 篇
           </span>
-        </div>
-        <ul>
+        </h2>
+        <ul className='list-none p-0 m-0'>
           {posts?.map(post => {
             const showPreview =
               siteConfig('HEO_POST_LIST_PREVIEW', null, CONFIG) && post.blockMap
@@ -39,7 +39,7 @@ const BlogPostArchive = ({ posts = [], archiveTitle, siteInfo }) => {
               cover &&
               !showPreview
             return (
-              <div
+              <li
                 key={post.id}
                 className={
                   'cursor-pointer flex flex-row mb-3.5 md:flex-row group w-full bg-white dark:bg-[#1e1e1e] border border-gray-200/80 dark:border-gray-700/80 hover:border-indigo-600 dark:hover:border-yellow-600 hover:shadow-md dark:hover:shadow-black/20 duration-300 transition-all justify-between overflow-hidden rounded-2xl'
@@ -98,7 +98,7 @@ const BlogPostArchive = ({ posts = [], archiveTitle, siteInfo }) => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </li>
             )
           })}
         </ul>

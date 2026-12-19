@@ -77,36 +77,38 @@ const BlogPostCard = ({ post, showSummary, siteInfo, priority = false }) => {
             )}
 
             {/* 标题和图标 */}
-            <SmartLink
-              href={post?.href}
-              passHref
-              className={
-                ' group-hover:text-indigo-700 dark:hover:text-[#ffc848] dark:group-hover:text-[#ffc848] text-black dark:text-gray-100  line-clamp-2 replace cursor-pointer text-xl font-extrabold leading-tight'
-              }>
-              {siteConfig('POST_TITLE_ICON') && (
-                <NotionIcon
-                icon={post.pageIcon}
-                className="heo-icon w-6 h-6 mr-1 align-middle transform translate-y-[-8%]" // 专门为 Heo 主题的图标设置样式
-              />
-              )}
-              <span className='menu-link '>{post.title}</span>
-            </SmartLink>
+            <h2 className='text-xl font-extrabold leading-tight m-0'>
+              <SmartLink
+                href={post?.href}
+                passHref
+                className={
+                  ' group-hover:text-indigo-700 dark:hover:text-[#ffc848] dark:group-hover:text-[#ffc848] text-black dark:text-gray-100  line-clamp-2 replace cursor-pointer text-xl font-extrabold leading-tight'
+                }>
+                {siteConfig('POST_TITLE_ICON') && (
+                  <NotionIcon
+                  icon={post.pageIcon}
+                  className="heo-icon w-6 h-6 mr-1 align-middle transform translate-y-[-8%]" // 专门为 Heo 主题的图标设置样式
+                />
+                )}
+                <span className='menu-link '>{post.title}</span>
+              </SmartLink>
+            </h2>
           </header>
 
           {/* 摘要 */}
           {(!showPreview || showSummary) && !post.results && (
-            <main className='line-clamp-2 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
+            <p className='m-0 line-clamp-2 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
               {post.summary}
-            </main>
+            </p>
           )}
 
           {/* 搜索结果 */}
           {post.results && (
-            <main className='line-clamp-3 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
+            <p className='m-0 line-clamp-3 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
               {post.results.map((result, resultIndex) => (
                 <span key={resultIndex}>{result}</span>
               ))}
-            </main>
+            </p>
           )}
 
           <div className='flex flex-wrap items-center gap-1.5 overflow-hidden'>
