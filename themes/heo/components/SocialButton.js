@@ -25,7 +25,7 @@ const SocialButton = () => {
     process.env.NEXT_PUBLIC_CONTACT_DOUYIN || 'https://v.douyin.com/nDD4_ACPRiY'
   const CONTACT_XIAOHONGSHU =
     process.env.NEXT_PUBLIC_CONTACT_XIAOHONGSHU ||
-    'https://xhslink.cn/o/418LhmF376U'
+    'https://www.xiaohongshu.com/user/profile/6a9a3ba20000000013032c00'
   const iconClass =
     'transform hover:scale-125 duration-150 dark:hover:text-indigo-400 hover:text-indigo-600'
 
