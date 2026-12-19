@@ -13,7 +13,7 @@ const Footer = () => {
   const reserveMusicPlayerSpace =
     siteConfig('MUSIC_PLAYER') && siteConfig('MUSIC_PLAYER_VISIBLE')
   return (
-    <footer className='relative flex-shrink-0 bg-white dark:bg-[#17191d] justify-center text-center m-auto w-full leading-6  text-gray-600 dark:text-gray-100 text-sm'>
+    <footer className='relative flex-shrink-0 bg-white dark:bg-[#17191d] justify-center text-center m-auto w-full leading-6 text-gray-500 dark:text-gray-400 text-sm'>
       {/* 颜色过度区 */}
       <div
         id='color-transition'

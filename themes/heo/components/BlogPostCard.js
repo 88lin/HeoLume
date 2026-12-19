@@ -30,14 +30,14 @@ const BlogPostCard = ({ post, showSummary, siteInfo, priority = false }) => {
         data-wow-delay='.2s'
         className={
           (POST_TWO_COLS ? 'xl:h-96 xl:flex-col' : '') +
-          ' wow fadeInUp border bg-white dark:bg-[#1e1e1e] flex mb-4 flex-col h-[23rem] md:h-52 md:flex-row  group w-full dark:border-gray-600 hover:border-indigo-600  dark:hover:border-yellow-600 duration-300 transition-colors justify-between overflow-hidden rounded-3xl'
+          ' wow fadeInUp border border-gray-200/80 bg-white dark:bg-[#1e1e1e] shadow-[0_2px_6px_rgba(15,23,42,0.03),0_10px_24px_-8px_rgba(37,99,235,0.06)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_24px_-12px_rgba(0,0,0,0.4)] flex mb-4 flex-col h-[23rem] md:h-52 md:flex-row group w-full dark:border-gray-700/80 hover:border-indigo-600 dark:hover:border-yellow-600 duration-300 transition-colors justify-between overflow-hidden rounded-3xl'
         }>
         {/* 图片封面 */}
         {showPageCover && (
           <SmartLink href={post?.href} passHref legacyBehavior>
             <div
               className={
-                (POST_TWO_COLS ? ' xl:w-full' : '') +
+                (POST_TWO_COLS ? ' h-48 md:h-full xl:w-full xl:h-48 xl:shrink-0' : '') +
                 ' w-full md:w-5/12 overflow-hidden cursor-pointer select-none'
               }>
               <LazyImage
@@ -46,7 +46,10 @@ const BlogPostCard = ({ post, showSummary, siteInfo, priority = false }) => {
                 alt={post?.title}
                 width={640}
                 height={240}
-                className='h-60 w-full object-cover group-hover:scale-105 group-hover:brightness-75 transition-all duration-500 ease-in-out' //宽高都调整为自适应,保证封面居中
+                className={
+                  (POST_TWO_COLS ? 'h-full' : 'h-60') +
+                  ' w-full object-cover group-hover:scale-105 group-hover:brightness-75 transition-all duration-500 ease-in-out'
+                } //宽高都调整为自适应,保证封面居中
                 title={post?.title} // 为图片添加title属性以提高SEO
               />
             </div>
@@ -92,27 +95,24 @@ const BlogPostCard = ({ post, showSummary, siteInfo, priority = false }) => {
 
           {/* 摘要 */}
           {(!showPreview || showSummary) && !post.results && (
-            <main className='line-clamp-2 replace text-gray-700  dark:text-gray-300 text-sm font-light leading-tight'>
+            <main className='line-clamp-2 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
               {post.summary}
             </main>
           )}
 
           {/* 搜索结果 */}
           {post.results && (
-            <main className='line-clamp-3 replace text-gray-700 dark:text-gray-300 text-sm font-light leading-tight'>
+            <main className='line-clamp-3 replace text-gray-600 dark:text-gray-300 text-sm font-normal leading-relaxed'>
               {post.results.map((result, resultIndex) => (
                 <span key={resultIndex}>{result}</span>
               ))}
             </main>
           )}
 
-          <div className='md:flex-nowrap flex-wrap md:justify-start inline-block'>
-            <div>
-              {' '}
-              {post.tagItems?.map(tag => (
-                <TagItemMini key={tag.name} tag={tag} />
-              ))}
-            </div>
+          <div className='flex flex-wrap items-center gap-1.5 overflow-hidden'>
+            {post.tagItems?.map(tag => (
+              <TagItemMini key={tag.name} tag={tag} />
+            ))}
           </div>
         </div>
       </div>
